@@ -1,0 +1,22 @@
+---
+title: "微软正式发布DirectStorage 1.4：PC游戏体积有望大幅缩减 压缩纹理最高减小50%"
+date: "2026-12-02T20:54:00"
+category: "game"
+source: "https://www.cnbeta.com.tw/articles/game/1588956.htm"
+summary: "随着3A级PC游戏对固态硬盘空间的占用不断攀升，微软正着手从源头解决这一难题。该公司近日正式发布了DirectStorage1.4以及配套的GameAssetConditioningLibrary（GACL）1.2，将Zstandard（Zstd）压缩技术和更高效的纹理压缩方案从预览阶段推向正式可用。这些技术最早在GDC2026上公布，有望带来更小的游戏安装体积、更高效的资源流式加载，以及细节更丰"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1588956.jpg"
+slug: "1588956-微软正式发布DirectStorage-1-4-PC游戏体积有望大幅缩减-压缩纹理最高减小50"
+id: "1588956"
+---
+
+DirectStorage 1.4最大的亮点是原生支持Zstandard（Zstd）。这是一种开源的无损压缩技术，压缩率通常优于NVIDIA主导、曾在DirectStorage 1.1中引入的GPU压缩格式GDeflate。GDeflate设计更简单，解压延迟更低；而Zstd凭借更高效的熵编码和限制更少的反向引用，能让开发者把更多游戏数据塞进更小的文件。
+
+DirectStorage 1.4既可在CPU上解压Zstd资源，也可在GPU上完成，开发者还可以主动把解压任务交给CPU，从而优先保障GPU的渲染工作。微软表示，自最初预览版以来，GPU端Zstd解压性能已有提升，目前两种受支持格式的吞吐量都已超过真实游戏场景中的需求。微软还与AMD、NVIDIA、Intel和高通密切合作，针对各自硬件架构进行了优化。
+
+相比之下，更令人关注的或许是微软开源的Game Asset Conditioning Library。纹理在现代游戏安装包中占据相当大的比重，提升其压缩效率能够带来可观的存储节省。GACL 1.2提供三项主要技术。第一是无损的乱序重排（Shuffling），通过重新组织块压缩纹理数据，在常规Zstd压缩基础上再节省最多10%的空间。第二是块级熵缩减（BLER），这是一种可配置的有损技术，最多可将压缩纹理体积减少50%，同时在微软公布的结果中仍能保持至少40 dB的峰值信噪比。第三是组件级熵缩减（CLER），这是一种实验性技术，借助基于机器学习的感知质量指标，目前仅支持BC1纹理。新版本还将BC7分模式乱序重排从实验状态转为正式支持，使DirectStorage能够在运行时为这种高质量纹理格式还原变换。
+
+微软同时提醒，Radeon RX 9000系列显卡用户应使用AMD Adrenalin Edition 26.11.2或更新的驱动，以避免与GACL着色器相关的潜在崩溃问题。
+
+当然，DirectStorage 1.4并不会自动缩小玩家现有的Steam游戏库，开发者需要将这项技术整合进自己的资源处理流程。尽管如此，面对越来越庞大的3A游戏安装体积，微软的这项新进展对PC玩家和开发者而言仍是一个值得欢迎的消息。微软还计划在未来几个月继续提升GPU端Zstd解压性能。
+
+
