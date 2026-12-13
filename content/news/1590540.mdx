@@ -1,0 +1,28 @@
+---
+title: "Dreamscape重现应用商店 Windows 11悄然复活Vista动态壁纸功能"
+date: "2026-12-13T01:03:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1590540.htm"
+summary: "微软正在为Windows11悄悄测试动态壁纸功能，让桌面播放循环视频，并推出可在白天和夜晚自动切换壁纸的主题。微软新推出的Dreamscape壁纸的动画版本已经出现在MicrosoftStore中，分别名为Lucent、Shine、Spark和Lumen；像Bluterra这样的昼夜主题也以DynamicThemes的名义上架，但微软至今没有正式宣布这两项功能。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1590540.jpg"
+slug: "1590540-Dreamscape重现应用商店-Windows-11悄然复活Vista动态壁纸功能"
+id: "1590540"
+---
+
+Windows 上一次无需第三方软件就能把视频设为壁纸，还是 2007 年 Windows Vista 旗舰版附带的 DreamScene 功能。如果动态壁纸明年推送给所有用户，距离 DreamScene 诞生正好接近二十年。如今的电脑处理循环视频的效率远高于当年的 Vista 机器，这也让外界更加不解：微软为何不借着新壁纸发布的时机一并公布动态壁纸。
+
+12 月 10 日，知名爆料者 WalkingCat 在社交平台发布了两个标注为 Motion Wallpapers 的微软商店条目，名为 Lucent 和 Open Skyscrape，并附上短片段。随后几天，他又发现了五个动态壁纸，分别是 Boundless Blue、Spark、Shine、Golden Bloom 和 Lumen。就在他首次发帖的第二天，微软设计师 Claudia de Almeida 在 Windows Experience 博客上介绍了三组新壁纸，全部以 Windows 11 默认壁纸 Bloom 的褶皱为设计灵感。微软将面向消费者的套装命名为 Dreamscape，五款壁纸以电脑类别和一天中的时段命名，从清晨的 Core Essentials 到夜晚的 Power Gaming；Horizons 面向商用电脑，Surface 也有专属套装，这些都以主题形式在微软商店提供。
+
+值得注意的是，微软博客只展示了静态图片，其 Instagram 帖子还明确写道，新壁纸并非交互式、实时或动画壁纸。但 WalkingCat 的发现显示，其中四款动态壁纸正是 Dreamscape 壁纸的动画版本，只是换了名字：Core Essentials 对应 Lucent，Everyday Productivity 对应 Shine，Creator Pro 对应 Spark，Power Gaming 对应 Lumen，Premium Performance 的动画版尚未被发现。
+
+这些动画效果相当克制。在片段中，云朵在褶皱后方缓慢飘动，褶皱本身保持静止；Golden Bloom 是 Bloom 另一角度的金色与粉色版本，花瓣会轻轻摇曳；Open Skyscrape 则是夜晚被一条橙色灯光照亮的弧形露台。目前这些商店页面还无法打开，微软也依旧对动态壁纸保持沉默。
+
+DreamScene 当年随 Vista 落幕，Windows 7 放弃了这一功能，此后 Windows 再没有内置视频壁纸，而 macOS 已经提供该功能三年。Windows 11 曾两次接近实现这一功能。2025 年 1 月，前微软设计师 Sergey Kisselev 公布了他为庆祝 Windows 11 居中开始菜单和任务栏而制作的动画壁纸，原本面向低成本教育电脑；相关未完成部分曾出现在 Windows 11 22H2 和 23H2 中，但在 24H2 被移除。2025 年 9 月，Insider 版本 26220.6690 和 26120.6690 中的隐藏代码允许用户选择 MP4、MKV 等视频文件作为背景，测试时视频在应用和开始菜单打开的情况下也能正常循环，但该功能同样没有正式落地。
+
+技术层面，Rafael Rivera 发现较新的 Windows 内部版本调整了 .deskthemepack 主题包的架构，新增了可为白天和夜晚分别指定图片的 DayNightWallpaper 段落。X 用户 Chris 则指出，动态壁纸使用了另一个新段落 VideoWallpaper，通过 VideoPath 指向 MP4 文件。这些只是主题配置文件中的 INI 式键值条目，微软公开的主题文件文档尚未列出它们。
+
+性能方面，Vista 的动态壁纸曾大量占用 CPU。2007 年 GIGAZINE 用循环极光视频测试 DreamScene 时，没有合适显卡的电脑 CPU 占用率会飙升到 30% 至 50%，而配备 NVIDIA GeForce 7900 GS 的电脑只增加 3% 至 5%。2026 年的电脑已不可同日而语，现代处理器拥有专用硬件解码视频，英特尔表示其 GPU 中的媒体引擎可以独立于计算引擎运行，并且功耗很低；去年测试隐藏的视频壁纸功能时，也没有观察到明显的功耗上升。不过，背景视频并非没有代价，尤其在依靠电池的轻薄笔记本上。微软近期还承认，用户可能为了保持 Windows 11 流畅而购买了更贵的电脑，并表示希望扭转这一局面。因此，如果动态壁纸正式推出，微软应当让它在全屏应用或游戏打开时、以及笔记本切换到省电模式时暂停播放；像 Lively Wallpaper 这样的第三方应用早已能在全屏游戏时暂停壁纸。
+
+微软领导层把几乎全部精力放在人工智能上，Windows 本身得到的关注明显不足。人们主要仍会在 Windows 电脑上使用 Copilot 和微软的 MAI 模型，但如果 Windows 本身缺乏吸引力，人工智能战略也很难成功。新壁纸是一个好的开始，但 Windows 需要更多用心，这也是微软不该忽视的简单道理。
+
+
