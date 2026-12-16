@@ -1,0 +1,22 @@
+---
+title: "Mozilla推出通用安装脚本 一条命令即可在任意Linux发行版安装Firefox"
+date: "2026-12-16T10:50:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1591010.htm"
+summary: "Mozilla近日发布了一款通用安装脚本，用户无需再为不同Linux发行版寻找对应的软件包格式，只需一条命令即可完成Firefox的安装。该脚本会自动检测用户所运行的系统，并选择最合适的安装方式。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1591010.webp"
+slug: "1591010-Mozilla推出通用安装脚本-一条命令即可在任意Linux发行版安装Firefox"
+id: "1591010"
+---
+
+默认情况下，脚本会按照以下优先级选择安装方式：在Debian、Ubuntu及其衍生版本上优先使用Mozilla的APT软件源；在Fedora、openSUSE及红帽系发行版上优先使用Mozilla的RPM软件源；其次是Snap、Flatpak，最后才使用Mozilla提供的压缩包作为兜底方案。
+
+如果用户不希望由脚本自动选择，也可以通过添加--install-method选项，自行指定偏好的安装格式。想要尝试这一新方式的用户，可以在终端中运行以下命令：
+
+curl https://linux.firefox.com/ | sh
+
+除了安装Firefox本身，该脚本还会配置浏览器的更新机制，并在系统语言有对应语言包时自动安装。用户还可以借助它安装不同版本的Firefox，包括ESR、Beta、开发者版以及Nightly版。不过需要注意的是，并非所有软件包格式都支持全部发布通道。
+
+在安全性方面，Mozilla使用与Linux版Firefox相同的发布密钥对该脚本进行签名，用户可以在运行前验证脚本是否为正版、是否遭到篡改。Mozilla近期还发布了Firefox 162正式版。对于不确定如何在Linux电脑上安装Firefox的用户，也可以查阅Mozilla更新后的Linux安装指南，了解所有可用的安装选项。
+
+
