@@ -1,0 +1,22 @@
+---
+title: "Google为Googlebook推出Apps Lab 可直接运行桌面Linux应用"
+date: "2026-12-18T15:10:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1591350.htm"
+summary: "Google近日宣布，为旗下Googlebook笔记本推出名为AppsLab的实验性功能，允许用户在Android应用之外直接运行GIMP、Blender、Inkscape和LibreOffice等桌面Linux应用。这一举措旨在弥补Googlebook在桌面级软件方面的不足。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1591350.webp"
+slug: "1591350-Google为Googlebook推出Apps-Lab-可直接运行桌面Linux应用"
+id: "1591350"
+---
+
+Googlebook 是Google今年 5 月推出的新设备类别，整合了 Android、ChromeOS、Gemini 智能功能和高档硬件。首批来自宏碁、华硕、戴尔、惠普和联想的三款产品于 10 月上市，售价在 899 美元至 1299 美元之间。不过，由于软件体验尚未完善，这些设备上市后评价普遍不佳。虽然用户可以通过 Play 商店访问数百万款 Android 应用，但真正具备完整桌面体验的应用并不多，键盘鼠标支持不一致、移动界面缩放粗糙以及后台应用管理过于激进等问题受到批评。
+
+Apps Lab 的运行方式不依赖 CPU 模拟，因此用户只能运行针对设备处理器架构编译的应用，例如英特尔机型对应 x86-64，骁龙机型对应 ARM64。首次启动时，Apps Lab 会自动配置 Debian 13 Linux 环境。设置完成后，用户可以浏览超过 100 款经过筛选的桌面 Linux 应用，也可以安装下载的 .deb 软件包，或通过 apt 安装其他软件。
+
+在英特尔和 Arm 架构的 Googlebook 上，Wayland 和 X11 应用都能在可独立调整大小的窗口中运行，并支持硬件加速图形。Google还集成了多项系统级能力，包括 Android 与 Linux 应用之间的剪贴板共享和拖放、摄像头、麦克风、屏幕共享和打印支持，以及与 Googlebook 文件应用和通知系统的整合。Google表示，正在开发对外部设备的 USB 直通支持，例如 3D 打印机和微控制器。
+
+对于高级用户，Apps Lab 内置带标签页的 Linux 终端，并提供 apt 和 sudo 权限。不过，Docker 和 KVM 等工具暂不支持，开发者应继续使用现有的基于虚拟机的 Linux 终端来处理这类工作负载。
+
+Apps Lab 默认处于关闭状态。运行 12 月系统更新（版本号 CL3B.260622.301.R2）的 Googlebook 用户，可以通过“设置 > 系统 > 高级 > Googlebook Labs”路径启用该功能。由于 Apps Lab 仍处于早期预览阶段，Google建议用户在尝试前备份重要文件。此外，关闭 Apps Lab 会删除所有已安装的 Linux 应用及其本地文件。
+
+
