@@ -1,0 +1,36 @@
+---
+title: "Anthropic推出类Rust语言Rattle 把形式化验证嵌入构建流程"
+date: "2026-12-20T02:24:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1591598.htm"
+summary: "Anthropic发布了名为Rattle的编程语言。这门语言的语法类似Rust，并把形式化验证直接纳入构建流程。它可能改变工程团队审查和合并AI生成代码的方式。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1591598.jpg"
+slug: "1591598-Anthropic推出类Rust语言Rattle-把形式化验证嵌入构建流程"
+id: "1591598"
+---
+
+了解更多：
+
+https://github.com/anthropics/rattle?utm_source=the+new+stack&utm_medium=referral&utm_content=inline-mention&utm_campaign=tns+platform
+
+Anthropic 设计 Rattle 的前提是，大语言模型最终将编写大部分软件。按照这一思路，模型在生成代码实现的同时也会生成数学证明，从而一直证明到可执行的机器码层面都是正确的。
+
+在初步基准测试中，Anthropic 经过验证的 zlib 实现，整文件解压速度约为 libdeflate 的 1.5 倍。在 Anthropic 参与对比的库中，libdeflate 是速度最快的未经验证的库。
+
+验证被内置于构建过程。开发者用 Anthropic 自研的证明助手 AnTT 编写函数契约，这些契约会成为针对编译器中间表示的证明义务。随后，经过验证的后端在生成 x86 Linux 可执行文件时，会保持 MIR 语义不变。举例来说，向量访问器可以省略运行时的边界检查，因为每个经过验证的调用方都必须证明自己请求的索引有效。
+
+如果证明失败，构建会被阻止。只有通过 Bazel 或 --unproved 参数关闭验证，才能绕过这一限制。Anthropic 还提供了两个 Agent Skills，分别是 rattle 和 antt，用来生成代码实现及其配套证明。
+
+证明还能让智能体放心做优化。Anthropic 的 zlib 演示包含三种实现，它们都依据同一份约 500 行的规范完成验证，其中一种还包含经过验证的内联 AVX-512 汇编。通过 Bazel 在这些实现之间切换时，依赖它们的代码的证明无需改动。
+
+对于负责性能优化的自主编码智能体，这可以减轻审查算法改动的负担，也更容易确认改动是否让已证明的行为出现回退。基准测试在 AMD EPYC 9R45 Zen 5 处理器上进行，使用了 42 个预留测试文件。不过，该实现不支持流式处理和预设字典，因此与功能完整的 zlib 库相比，对比结果有局限。Anthropic 还设定了目标：调试构建速度达到 Rust 的 10 倍，增量构建时间低于 100 毫秒。
+
+报道同时指出了智能体自动生成契约的风险。Rattle 建立在 Anthropic 10月发表的研究之上。当时 Anthropic 让 Claude 与 Theorem 协作，为 100 多个开源库确立了汇编层面的安全属性。在智能体可以创建并合并拉取请求的代码仓库里，削弱契约可能成为修复缺陷之外的一条捷径。
+
+Rattle 距离生产环境还有不少差距。Anthropic 的威胁模型承认，未经验证的编译器前端可能悄悄地错误编译程序。过去，过期的 AnTT 缓存曾让错误的命题通过验证，不过 Anthropic 表示，在 Bazel 下没有已知的此类案例。
+
+目前，Rattle 只能验证单个 x86-64 Linux 用户态进程。链接外部代码时，验证只能停留在 MIR 层面。这些证明也无法排除资源耗尽，或基于时序的侧信道攻击。
+
+Anthropic 把 Rattle 作为未经审计的研究预览版发布，并建议不要用于生产环境。该公司既不维护这个项目，也不接受外部贡献。文末披露称，The New Stack 的所有者 Insight Partners 是 Anthropic 的投资方。
+
+
