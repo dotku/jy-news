@@ -1,0 +1,28 @@
+---
+title: "开源工具HedgehogWSI称可将macOS游戏输入延迟降低72%"
+date: "2026-12-19T22:00:00"
+category: "game"
+source: "https://www.cnbeta.com.tw/articles/game/1591578.htm"
+summary: "有用户发现，即便在性能最强的苹果芯片设备上，macOS游戏与Windows相比也长期存在一种不易察觉的迟滞感。为解决这一问题，这位开发者推出了名为“HedgehogWSI”的开源项目。该项目旨在消除Mac上的这种迟滞，即使游戏帧率与Windows相同也有效。目前，这款工具已可在GitHub上下载，其带来的改善效果与英伟达Reflex技术相近。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1591578.jpg"
+slug: "1591578-开源工具HedgehogWSI称可将macOS游戏输入延迟降低72"
+id: "1591578"
+---
+
+下载地址：
+
+https://github.com/masterhej/HedgehogWSI
+
+据Reddit用户“u/hejyhej”介绍，问题的根源在于macOS中一个隐藏的画面呈现瓶颈。在排查过程中，开发者发现M4芯片渲染一帧画面只需不到1毫秒，却还要额外花费6至8毫秒等待macOS处理，即便关闭垂直同步也是如此，导致鼠标移动操作只能在队列中等待。
+
+为绕过这一延迟，HedgehogWSI将渲染与操作系统的显示系统解耦，把最新的一帧画面直接送到屏幕上，同时加入了原始鼠标输入优化和类似英伟达Reflex的帧节奏控制。
+
+在基础版M4 Mac mini上，测试结果十分显著。原生macOS的Vulkan通常会卡在Core Animation等待可绘制对象的环节，即使关闭垂直同步，游戏帧率也基本被限制在120帧。启用HedgehogWSI后，据这位Reddit用户披露，基于MoltenVK的Quake3e从120帧跃升至2094帧，vkQuake则从120帧升至508帧。
+
+更引人关注的是，延迟降低了72%。另有一位Reddit用户反馈，通过DOOM-Recomp运行的《毁灭战士2016》，在较老一代的M1 Max上、画质设为“高”时，帧率从约90至115帧提升至115至145帧。
+
+HedgehogWSI还能通过Vulkan加载器，解决macOS和苹果芯片上Vulkan游戏的迟滞问题。首次发布后，这位开发者又推送更新，加入了对CrossOver的支持，让更多游戏可供macOS用户测试。
+
+需要指出的是，对于本身已受GPU性能限制、帧率低于60帧的高画质3A大作，HedgehogWSI无法让其神奇地提升到120帧。但对竞技射击游戏和高刷新率显示器用户而言，这个项目仍是一次重要的体验改善。该技术最初是为竞技街机射击游戏SHADOWFRAG开发的，如今已经开源，并向MoltenVK和KosmicKrisp提交了上游补丁。简而言之，今后任何使用上述技术的游戏，都有望获得更灵敏的瞄准手感和更流畅的游戏体验。
+
+
