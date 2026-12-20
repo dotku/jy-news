@@ -1,0 +1,28 @@
+---
+title: "Windows 11 27H2 预览版中仍藏有 Windows 10 时代的安装界面"
+date: "2026-12-21T01:03:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1591694.htm"
+summary: "在最新的Windows11未来平台(FuturePlatforms)预览版中，微软仍保留着一套Windows10早期风格的安装界面。这套界面处于隐藏状态，但目前依然可以被唤出。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1591694.webp"
+slug: "1591694-Windows-11-27H2-预览版中仍藏有-Windows-10-时代的安装界面"
+id: "1591694"
+---
+
+报道称，下一代 Windows 预计为 Windows 11 27H2，也可能以 Windows 12 的名称推出。该版本有望通过升级 WHCP 认证，大幅提升驱动程序的可靠性与安全性。与此同时，27H2 还将强制要求更新后的 Secure Boot 证书和 UEFI，让系统默认更安全。.NET 11 的 CPU 要求也在调整，以便与 Windows 保持同步。
+
+此前已有消息指出，在安装 Windows 11 27H2 以及后续的 26H2 版本时，新的安装程序会对不满足条件的电脑进行拦截。如果电脑没有更新的 Secure Boot 密钥，或者仍在使用传统 BIOS 而非 UEFI，安装就会被阻止。微软此举较为紧迫，目的是加快后量子密码学(PQC)的普及。
+
+与此同时，微软在 Windows 11 实验性(Future Platforms)预览版内部，仍保留了一套 Windows 10 时代的安装界面。这套界面最早出现在 2015 年春季 Windows 10 发布初期，最近被 Windows 爱好者、X 平台用户 Xeno 在新版本中发现。
+
+微软向来不常改动 Windows 的用户界面，运行对话框、启动时的旋转等待圈等许多古老元素，直到最近才开始更新。因此这一发现并不令人意外。
+
+恢复方法是修改 Windows 安装程序的配置。具体做法是，在安装程序进入第二阶段之前，将 C:$WINDOWS.~BT\sources\SetupPlatform.ini 文件中的 ProgressUXType 值设置为 0，即可恢复早期 Windows 10 风格的安装画面。
+
+报道还补充了背景信息。$WINDOWS.~BT 是 Windows 在升级或安装期间使用的临时文件夹。微软文档说明，安装程序在不同阶段会生成多个日志文件，其位置也随阶段而变化。setupact.log 记录安装程序执行的操作，例如在 Downlevel 阶段，它位于 $Windows.~BT\Sources\Panther 下，而 OOBE(开箱体验)和回滚阶段则有各自对应的日志位置。setuperr.log 则记录安装过程中出现的错误。Panther 文件夹是存放所有此类安装日志的目录。
+
+按照微软的定义，Downlevel 阶段是升级流程中在现有操作系统内运行的部分，期间会复制 Windows 文件并收集安装组件，发生在电脑重启进入后续 SafeOS 阶段之前。SafeOS 阶段才是真正推进安装的环节，也是因硬件、固件或加密问题而最容易出错的阶段。简而言之，Windows 安装会分多个阶段推进，Xeno 所述的配置修改必须在相应的第二阶段开始前完成。
+
+报道特别指出，微软并未在任何官方文档中记录这一 ProgressUXType 调整方法，也没有表示未来会重新启用旧界面。目前这仍只是 Windows 爱好者社区的一项有趣发现。它表明，尽管微软正在推进 Windows 11 安装体验的现代化，一些旧组件依然留在系统底层。
+
+
