@@ -1,0 +1,26 @@
+---
+title: "英特尔Nova Lake或仅允许计算模块超频 SoC总线与核显被锁定在100MHz"
+date: "2026-12-20T16:33:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1591672.htm"
+summary: "据爆料人@Jaykihn0透露，英特尔下一代桌面处理器NovaLake（酷睿Ultra4000系列）的超频方式将出现明显变化。英特尔会把面向发烧友的超频能力主要集中在主计算模块（ComputeTile）上，其他模块则无法享受同样的待遇。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1591672.jpg"
+slug: "1591672-英特尔Nova-Lake或仅允许计算模块超频-SoC总线与核显被锁定在100MHz"
+id: "1591672"
+---
+
+爆料称，Nova Lake的内部BCLK超频仍将被锁定。这很可能指的是非K系列处理器，以及部分即将推出的LGA 1954平台芯片组。想要调节基础时钟的玩家，需要把解锁的K系列处理器搭配带有独立外部时钟发生器（eCLK）的高端主板。因此这类超频大概率只限于Z990芯片组。Z970不支持BCLK/eCLK，但支持倍频超频。
+
+Jaykihn0还指出，Arrow Lake允许用户分别调节CPU和SoC两个基础时钟域，Nova Lake则把eCLK调节范围限定在主计算模块。在兼容主板上提高外部时钟，只会提升性能核、能效核、环形总线和L3缓存的频率。英特尔会继续在计算模块上保留BCLK自适应电压支持，以简化调节。
+
+计算模块之外的SoC总线、核显和低功耗核心（LP-E核）则没有这种灵活性。据称它们被永久锁定在标准的100MHz参考时钟上。想超频核显的玩家，只能依靠内部GT倍频、VCCGT电压控制以及DDR5内存频率。
+
+Jaykihn0认为，Nova Lake不支持“双eCLK”对发烧友来说是个遗憾。第二个外部时钟发生器本可以为SoC模块上的复杂总线提供细微调节。不过，英特尔把SoC总线锁定在100MHz，看起来更看重稳定性，可避免敏感的I/O控制器、USB接口和LP-E核心受到干扰。
+
+这位爆料人还提到，英特尔在Nova Lake上禁用了LP-E超频等功能，这可能是为日后留有余地。未来在Razor Lake等LGA 1954处理器上，英特尔或许会把双时钟域超频作为卖点。
+
+两代产品的对比如下。计算模块（核心与环形总线/L3缓存）在Arrow Lake（酷睿Ultra 200S）上可通过CPU BCLK或eCLK调节，在Nova Lake（酷睿Ultra 400S）上只能通过eCLK调节。SoC/非核心部分及NPU在Arrow Lake上可通过独立的SoC BCLK时钟域调节，在Nova Lake上则锁定在100MHz参考时钟。核显在Arrow Lake上通过SoC BCLK调节，在Nova Lake上锁定在100MHz。LP-E核心在桌面版Arrow Lake上不存在，在Nova Lake上锁定在100MHz。标准非K处理器的BCLK在两代产品上均为锁定状态。
+
+以上内容均来自爆料，尚未得到英特尔官方证实。
+
+
