@@ -1,0 +1,38 @@
+---
+title: "NVIDIA App出现严重BUG 截图竟导致CPU满负荷运行"
+date: "2026-12-23T22:43:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1592308.htm"
+summary: "NVIDIAApp的Overlay功能可以方便玩家截图或录制游戏画面，但目前一项尚未修复的BUG可能导致CPU占用率异常升高，同时增加SSD的写入量。一名用户发现，即使只截取一张图片，也可能触发软件在下次启动时重新扫描整个图库。如果你的电脑开机后明显变得卡顿，或许就与此有关。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1592308.jpg"
+slug: "1592308-NVIDIA-App出现严重BUG-截图竟导致CPU满负荷运行"
+id: "1592308"
+---
+
+据用户反馈，他的电脑曾连续约40分钟出现CPU占用率异常偏高的情况，原因是NVIDIA App不断重复写入UGCTracker.json文件。
+
+这一问题最早由NVIDIA GeForce论坛用户JohnB1911发现。他使用的电脑配备了10GB显存的RTX 3080显卡、英特尔酷睿i9-14900K处理器，安装了最新的621.47版显卡驱动，图库中则存放着约2.7万个文件。
+
+根据该用户提供的日志，NVIDIA App的Overlay功能会在启动时，将UGCTracker.json文件中保存的文件夹CRC校验值，与重新计算得出的图库文件夹CRC值进行比对。
+
+如果两个数值不一致，软件就会记录一条“Folder CRC mismatch, rebuilding from GalleryPath”错误，并从头开始重新索引整个目录。对于包含2.7万个文件的图库来说，整个过程耗时约40分钟，即便是i9-14900K这样的高端处理器，也需要持续承担不小的负载。更麻烦的是，如果用户在索引完成前关闭Overlay，下次启动时还得从头再来。
+
+目前来看，问题的根源似乎在于图库发生变化时，软件存在时间计算上的缺陷。每次截取屏幕后，Overlay都会在约0.4秒内连续计算两次CRC值，但两次计算结果往往并不相同。然而，软件最终却将第一次计算得到的旧数值写入UGCTracker.json文件，导致后续校验失败。
+
+在一次测试中，用户拍摄的41张HDR JXR格式截图中，有37张都出现了CRC校验值不匹配的情况。随后，该用户又进行了进一步测试，发现即使Overlay处于运行状态时只是删除一个文件，也会触发相同的问题。这意味着，只要图库发生变化，软件就可能过早启动校验，最终保存错误的数值。
+
+如果你发现Windows开机后CPU占用率明显高于平时，可以不用重启电脑，就能检查自己是否受到这一BUG影响。
+
+首先，使用Overlay截取一张屏幕截图，然后打开本地AppDataNVIDIA Overlay目录下的CxNative_NVIDIA Overlay.log日志文件。具体路径为：
+
+%LOCALAPPDATA%NVIDIA CorporationNVIDIA OverlayCxNative_NVIDIA Overlay.log
+
+接下来，找到日志中最后两条包含CRC信息的记录，对比其中的数值。如果两次记录中的CRC值不一致，就说明你的电脑可能也遇到了同样的问题。
+
+此外，该用户还在Reddit上透露，Windows系统统计显示，过去不到两个月的时间里，NVIDIA Overlay在他的电脑上累计产生了约7TB的写入量。对于SSD来说，这无疑是相当惊人的额外写入量，而这一切竟然只是软件BUG造成的。
+
+在英伟达彻底查明原因并推出修复补丁之前，目前有一个比较简单的临时解决办法：在关闭Overlay或关机前，最后录制一段约1秒钟的短视频。这样可以让软件重新更新图库的CRC校验值，确保文件夹状态与保存的数值保持一致，从而避免下次开机时重新索引整个图库。
+
+另一种办法是暂时卸载NVIDIA App，等待后续更新。如果仍然希望继续使用这款软件，也可以考虑彻底关闭Overlay功能，转而使用RivaTuner Statistics等第三方工具。
+
+
