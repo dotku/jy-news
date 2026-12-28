@@ -1,0 +1,26 @@
+---
+title: "免费工具WinPOPBit让Windows 11在23年前的老处理器上运行"
+date: "2026-12-29T00:59:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1592986.htm"
+summary: "微软官方要求Windows11至少搭载2018年前后或更新的处理器。不过，一小群改装爱好者近日找到办法，让最新版Windows11在WindowsXP时代的老芯片上运行。支持的处理器包括酷睿2双核（Core2Duo）、64位版奔腾4（Pentium4），甚至还有2003年发布的初代Athlon64。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1592986.jpg"
+slug: "1592986-免费工具WinPOPBit让Windows-11在23年前的老处理器上运行"
+id: "1592986"
+---
+
+实现这一点的是一款名为WinPOPBit的免费工具，它在圣诞节期间迎来重大更新，升级到1.1版。12月25日，业内人士Bob Pony在社交平台X上发帖展示成果。他贴出的截图显示，一台搭载2004年单核Athlon 64 3400+的电脑运行着Windows 11 27H2预览版（Insider Build 29728）。这台电脑的处理器采用Socket 754接口，是首款AMD64处理器，显卡为英伟达GeForce 6200，需要AGP插槽。Pony在帖子中称，2003年至今的所有AMD64处理器现在都可以运行最新的Windows 11。他还说，等到27H2移除传统BIOS支持时，团队也已有准备。截图的记事本窗口里还写着WinPOPBit开发者Smu1zel的一段话，大意是多年在IDA中反复研究的心血终于换来了通用兼容，这也是对计划性淘汰的一次无声抵制。
+
+性能方面，Pony表示，在支持SSE3指令集的处理器（如酷睿2双核）上，Windows 11的运行表现与Windows 10相当。不过，也有用户在AMD Phenom处理器上试用该工具的早期版本，反馈速度极其缓慢。
+
+有意思的是，最早披露这些老芯片将被拒之门外的人，也是Pony。2024年初，他发现Windows 11后续版本将依赖一条名为POPCNT的CPU指令，而这些老处理器根本不具备这条指令。安装程序对TPM或安全启动的检测可以绕过，但处理器不认识的指令是无法跳过的。
+
+WinPOPBit的思路是让Windows内核替CPU“代劳”。每当遇到POPCNT指令，芯片仍会报错，但内核会算出结果，让Windows继续运行，仿佛什么都没发生。开发者最近也用过类似手法，让macOS在树莓派5上运行。
+
+新的障碍即将出现。1月起，微软将开始在Windows 11预览版中移除传统BIOS支持。酷睿2时代的多数电脑只能以这种方式启动，因此未来版本可能再次把它们挡在门外。不过Pony表示，团队会做好准备。
+
+了解更多：
+
+https://github.com/Smu1zel/WinPOPBit/releases/tag/1.1
+
+

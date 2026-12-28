@@ -1,0 +1,22 @@
+---
+title: "Modder解锁英伟达RTX 40系显卡被屏蔽的CUDA核心 RTX 4090可多出512个"
+date: "2026-12-29T00:55:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1592982.htm"
+summary: "一个最初致力于解除英伟达消费级“AdaLovelace”架构GeForceRTX40系列显卡AI算力限制的社区项目，如今已发展成能够解锁被禁用CUDA核心的工具。近期有报道称，由于nv-uefi-unlocker现在可以启用RTX40系列GPU上原本被关闭的流式多处理器（SM），消费者等于获得了一次“免费”的CUDA核心升级。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1592982.jpg"
+slug: "1592982-Modder解锁英伟达RTX-40系显卡被屏蔽的CUDA核心-RTX-4090可多出512个"
+id: "1592982"
+---
+
+一名Reddit用户发现，自己的GeForce RTX 4080基于AD102核心，出厂时拥有9728个CUDA核心，而实际上还有250个CUDA核心被人为锁定。这些核心被激活后，总数达到978个，距离拥有10240个CUDA核心的RTX 4080 SUPER仅差262个。
+
+值得一提的是，该项目还附带检测工具，可帮助用户判断自己的显卡上有多少SM是被人为禁用的，又有多少是因良率等制造问题而真正存在缺陷的。这一名为ssdiag的工具包含在nv-uefi-unlocker项目中。这意味着，显卡上任何可能仍能正常工作的额外SM都可以被启用，从而将GPU性能提升几个百分点。由于性能预计会随CUDA核心数量的增加而线性提升，预计帧率将出现小幅增长。
+
+此外，VideoCardz也对自己的GeForce RTX 4090进行了测试，发现144个SM中只有128个处于激活状态，另有16个SM虽被禁用但仍可使用。解锁剩余SM后，CUDA核心总数从16384个增至16896个，增加了512个。这使其更接近完整AD102芯片的18432个核心；此前，完整规格从未出现过，最高只见于RTX PRO 6000 Ada世代GPU的18176个。
+
+了解更多：
+
+https://github.com/physicsdolphin/nv-uefi-unlocker/issues/237
+
+
