@@ -1,0 +1,26 @@
+---
+title: "新型窃密木马AmcaStealer可绕过Chrome加密保护 窃取用户密码与Cookie"
+date: "2026-12-30T02:01:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1593154.htm"
+summary: "信息窃取类恶意软件正日益流行，网络犯罪分子利用它从用户设备中窃取敏感数据。即便软件已针对恶意手段加固，这类威胁仍可能想方设法达到目的。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1593154.png"
+slug: "1593154-新型窃密木马AmcaStealer可绕过Chrome加密保护-窃取用户密码与Cookie"
+id: "1593154"
+---
+
+安全研究机构ThreatMon近日披露了一款名为AmcaStealer的新型窃密木马。它针对Windows用户，攻击对象包括使用基于Chromium内核浏览器的用户，也涉及Firefox用户。在Chrome上，这款恶意软件能够绕过Google几年前推出的一项加密保护机制，而该机制正是为防范此类攻击而设计。
+
+据介绍，AmcaStealer的首个样本于12月4日出现，ThreatMon截至12月23日共分析了四个不同版本。该恶意软件的日志信息以土耳其语编写，但目前没有迹象表明它只针对讲土耳其语的用户。最值得关注的是，AmcaStealer内含一段Python载荷，专门用于“破解”Chrome的应用绑定加密（ABE）。
+
+Google在2024年发布的Chrome 127中引入ABE，目的是把加密数据与应用身份绑定。启用ABE后，未经授权的应用和服务原则上无法访问浏览器中受保护的数据。AmcaStealer共采用五种不同方法试图突破ABE，包括获取SYSTEM权限，以及向Chrome进程注入恶意代码。
+
+突破ABE之后，AmcaStealer可以窃取浏览器中保存的登录凭据、Cookie、IBAN银行账号、浏览历史、书签等敏感信息。
+
+此外，它还盯上了十种加密货币钱包扩展程序，以及文件名暗示含有助记词或私钥的文档，同时窃取Discord令牌，以及FileZilla、WinSCP、Total Commander等常用客户端保存的FTP凭据。
+
+AmcaStealer的另一个显著特点是无需专用的命令与控制服务器即可上传被盗数据。它并不依赖自建基础设施，而是滥用一个硬编码的Discord Webhook，通过这一流行的通讯平台把窃取的数据传出去。最后，为了在重启后继续存活，它会在注册表中添加一个伪装成Windows服务的条目。
+
+尽管AmcaStealer并不特别复杂，也不难应对，但对那些依赖Google“更强”防护、安心上网的Chrome及Chromium用户来说，它仍构成重大威胁。ThreatMon同时给出了检测系统是否已感染该木马的操作说明。如果确认感染，用户应当认定浏览器中的敏感数据已经被盗，且难以挽回。
+
+
