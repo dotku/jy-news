@@ -1,0 +1,28 @@
+---
+title: "新USB工具为老款英伟达GTX 16和RTX 20显卡带来Resizable BAR支持"
+date: "2027-01-01T00:36:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1593592.htm"
+summary: "自英伟达RTX30系列和AMDRadeonRX6000系列起，所有显卡都已官方支持ResizableBAR。仍在使用RTX20及更早型号的玩家，此前只能依靠第三方方案。如今出现了一个更简便、更安全的新选择，GTX10系列显卡用户也有望获得支持。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1593592.jpg"
+slug: "1593592-新USB工具为老款英伟达GTX-16和RTX-20显卡带来Resizable-BAR支持"
+id: "1593592"
+---
+
+这款名为Scorpion's Rebar的工具通过U盘运行，可在Windows和Linux平台上为所有游戏启用Resizable BAR，部分游戏的性能提升明显。现在大多数新电脑无需额外工具就能开启这项功能。不过对于英伟达的图灵架构显卡，这很可能是目前最顺畅的方案。
+
+Resizable BAR由AMD以Smart Access Memory之名推广，后来被英伟达和英特尔采用。它让CPU可以访问显卡的全部显存，而不是每次只能访问256MB。该技术在部分游戏中最多可提升19%的性能，另一些游戏的表现反而变差。Scorpion's Rebar的测试者则反馈，部分游戏的帧数增幅最高达17%。
+
+如今，RTX 30、40和50系列显卡在Steam硬件调查中名列前茅，但仍有大量玩家在用RTX 20和GTX 16系列，这正是Scorpion's Rebar的主要目标人群。另一款免费工具NvStrapsReBar在2024年初就为RTX 20和GTX 16系列解锁了该功能，但此后一直没有更新。相比之下，Scorpion's Rebar仅在几周内就经历了高强度开发，可能借助了AI编程，功能已经更为丰富。
+
+与NvStrapsReBar不同，Scorpion's Rebar无需刷写显卡BIOS。它从U盘运行，在操作系统（无论Windows还是Linux）启动之前扩展显卡的内存地址窗口。这种方式的唯一缺点是，采用内核级反作弊的游戏可能无法启动，但用户不会因此被封号。
+
+此外，Scorpion's Rebar的一个测试版本可让较老的主板无需通过“Above 4G Decoding”设置来关闭CSM，也能使用Resizable BAR。此前完全没有途径启用该功能的GTX 10系列显卡，其支持也正在测试中。
+
+该工具的GitHub页面提供了详细的安装说明，包括开启安全启动用户的操作方法，还列有已验证的硬件清单。模拟结果显示，它应该可以在英特尔Arc显卡上运行，但目前还没有人在真实的Arc显卡上测试过。笔记本方面，搭载RTX 2060的雷蛇Blade 15已确认可用，移动平台还需要更多测试。
+
+了解更多：
+
+https://github.com/Wallsy19/scorpions-rebar
+
+
