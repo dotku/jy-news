@@ -1,0 +1,32 @@
+---
+title: "AMD下一代 RDNA 5显卡驱动线索曝光：最多192组计算单元 Medusa核显最高8组"
+date: "2027-01-01T19:36:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1593700.htm"
+summary: "AMD的下一代RDNA5GPU家族正逐渐成形，它将为新一代Radeon和RadeonPro产品线提供全新架构。过去几天，围绕AMD下一代GPU的信息陆续浮出水面，既有基于RDNA5的独立显卡，也有基于GFX“117X”Medusa家族的集成显卡。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1593700.png"
+slug: "1593700-AMD下一代-RDNA-5显卡驱动线索曝光-最多192组计算单元-Medusa核显最高8组"
+id: "1593700"
+---
+
+目前已知，AMD 正在筹备一系列 RDNA 5 产品，它们同属“GFX13”家族。其中，Alpha Trion 系列面向主流和高性能 PC 的独立显卡，Orion 对应新一代 PlayStation，Magnus 对应新一代 Xbox。Alpha Trion 简称“AT”，将用于桌面显卡、专业工作站显卡以及移动端“独立”显卡，分为 AT0、AT1、AT2 和 AT3 四种芯片，每种芯片都有多种配置和型号。
+
+以 AT2 为例，AMD 近期的驱动中已列出至少 17 个变体，包括 KXL、KXLC、KXLH、KXLHC、KXT、KXTC、KXTH、XL、XLC、XLS、XLSC、XT、XTC、XTHC、XTR、XTRC 和 XTS，计算单元数量分别为 44、48，最高为 64。64 组与 RDNA 4 架构的 Radeon RX 9070 XT 相同。
+
+波兰硬件爆料人 Tomasz Gawroński 从 AMD Adrenalin 26.12.1 驱动中挖出了更多细节。在 Windows 驱动中，GFX13（RDNA 5）家族为 AT0 GPU 设定的着色器引擎（Shader Engine）上限为 12 个，而 GFX12（RDNA 4）的上限为 6 个，数量翻倍。按每个着色器引擎含 2 个着色器阵列、每个阵列含 8 组计算单元计算，AT0 最多可达 12×2×8=192 组计算单元。作为对比，RX 9070 XT 为 4 个着色器引擎×2×8=64 组。192 组是 RDNA 4 最大规模 64 组的 3 倍。
+
+不过，这一数字也可能只是驱动中设定的理论上限，并非实际产品配置。但它表明 RDNA 5 将允许更大规模的设计，而 RDNA 4 因 AMD 专注于主流和高端市场、未涉足超高端产品，缺少这类大型设计。
+
+在 Linux 驱动方面，AMD 将着色器引擎的最大数量设为 8 个。若结构保持 8×2×8 不变，最多可达 128 组计算单元，仍是 9070 XT 的两倍。Gawroński 还推测，这一规模有可能是 2×64 的堆叠设计。
+
+移动端方面，AMD 正在筹备 GFX117X 家族，其中包含 RDNA 4m 与 RDNA 3.5 的混合变体。驱动中已发现三个 APU 系列的配置。Medusa1 基于 GFX1170 IP，拥有 8 组计算单元，应是对 RDNA 3.5 架构的标准优化。Medusa2“GFX1171”和 Bumblebee（又称 Medusa3）“GFX1172”分别拥有 4 组和 2 组计算单元。此前的条目将 GFX1171 和 GFX1172 归入 RDNA 4m 家族。RDNA 4m 不涉及重大架构变化，而是把 RDNA 4 中的部分机器学习引擎加入 RDNA 3.5 设计。
+
+具体设备信息为：Medusa1/A0（gfx1170/115E）设备 ID 为 1002:1903，8 组计算单元；Medusa2（gfx1171）设备 ID 为 1002:190B，4 组；Bumblebee（gfx1172）设备 ID 为 1002:190D，2 组。这些均为静态 PAL 配置，并非已确认的零售规格。
+
+产品定位上，Medusa1 为高端，Medusa2 面向主流，Medusa3（Bumblebee）面向入门级，Gainsborough（GBR）则瞄准下一代 Steam Deck 掌机。
+
+目前，锐龙 AI 400“Gorgon”和锐龙 AI 300“Strix”系列最多配备 16 组基于 RDNA 3.5 架构的计算单元，Medusa 的计算单元数量因此减半。但这并不意味着核显性能会下降：架构优化和更高的频率仍有望带来更好的表现，Medusa APU 还将受益于更快的 LPDDR 内存。
+
+目前披露的仍是零散信息，有待拼合成完整图景。AMD 尚未公布 RDNA 5 独立显卡或下一代 APU 核显的任何细节，而 CES 2027 临近，预计很快会有更多消息。
+
+
