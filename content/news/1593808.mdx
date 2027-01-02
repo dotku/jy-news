@@ -1,0 +1,24 @@
+---
+title: "Anthropic承认向第三方共享Claude聊天标题及用户位置数据"
+date: "2027-01-02T15:27:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1593808.htm"
+summary: "Anthropic近日披露，该公司自2024年6月起无意中将部分Claude聊天、项目和工件的标题共享给第三方欺诈预防服务商Sift，部分情况下还涉及用户的移动设备位置数据。Anthropic承认，向该服务商提供的信息超出了必要范围，目前正与Sift合作，从其系统中删除相关数据。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1593808.webp"
+slug: "1593808-Anthropic承认向第三方共享Claude聊天标题及用户位置数据"
+id: "1593808"
+---
+
+此次事件涉及多项Claude服务。Claude网页版和Claude Desktop的所有订阅方案受影响，时间范围为2024年6月至2026年12月；网页版Claude Code受影响时间为2026年1月至5月；Claude Desktop上的Claude Code为2026年1月至12月；网页版及桌面版的Claude Duet则为2026年9月至12月。
+
+Anthropic确认，公司并未向Sift共享完整对话内容，但仅聊天标题本身就可能泄露敏感信息。Claude会根据对话自动生成标题，有时标题会直接包含用户输入的原文。除标题外，Anthropic还向Sift共享了网页URL。如果用户通过带有预填提示词的链接访问Claude，Sift也可能收到该提示词。API请求和响应未受影响。
+
+在位置数据方面，2025年9月至2026年7月期间发布的Claude移动应用用户，如果曾授予位置访问权限，其设备位置可能已被Sift收集。
+
+Anthropic已要求iOS和Android用户将Claude应用更新至1.260709或更高版本。桌面端用户需要重启应用，使用网页版Claude或Claude Duet的用户则应刷新已打开的标签页。
+
+这是Anthropic在不到一周内曝出的第二起隐私相关事件。此前，Claude Desktop被发现运行一个隐藏模块，收集用户电脑的硬件信息、位置设置、网络配置，以及虚拟机和云服务器环境等细节。Anthropic随后确认已停用该模块，并称其原本用于识别账号农场和转售Claude访问权限的行为。
+
+Anthropic表示，目前正在审查其向其他所有第三方供应商共享的数据，以排查是否存在类似问题。
+
+

@@ -1,0 +1,22 @@
+---
+title: "免费工具解锁 RTX 2070 Super 隐藏核心 性能逼近 RTX 2080 Super"
+date: "2027-01-02T15:31:00"
+category: "tech"
+source: "https://www.cnbeta.com.tw/articles/tech/1593820.htm"
+summary: "一款名为nv-uefi-unlocker的免费工具近期持续引发关注，它可以让用户启用显卡上被锁定的核心。此前已有用户在RTX40系列和GTX1650上成功解锁被禁用的核心，而这一次轮到问世已超过七年的RTX2070Super。"
+image: "https://pub-35503418be0143739c7fe7fdb8f65e97.r2.dev/images/1593820.jpg"
+slug: "1593820-免费工具解锁-RTX-2070-Super-隐藏核心-性能逼近-RTX-2080-Super"
+id: "1593820"
+---
+
+GitHub 用户 jmas1023-boop 在一张索泰 RTX 2070 Super 上解锁了完整的 TU104 GPU，使 CUDA 核心数从 2560 个提升至 3072 个，增加 512 个核心。这一数字恰好与 RTX 2080 Super 的核心数量一致。两者使用同一颗芯片和 256 位显存位宽，不过 RTX 2080 Super 配备更快的显存，功耗上限也更高。
+
+性能提升相当可观。在默认 215 W 功耗限制下，这张卡在 Unigine Superposition（1080p Extreme）中的得分从 6074 分升至 6673 分，提升 9.9%。将功耗上限放宽至 240 W 并加以调校后，得分进一步达到 7189 分，比原始状态高出 18.4%。在 RTX 2080 Super 的评测中，该卡在 4K 下比 RTX 2070 Super 快约 16%，因此解锁加调校有望让 RTX 2070 Super 进入相近的性能区间，尽管两组数据并不能直接对比。此外，同一工具还解锁了 Resizable BAR，对成绩提升也有帮助。不过另一位使用微星 RTX 2070 Super 的用户在未开启该功能的情况下，Time Spy 图形分同样提升了 10.5%。
+
+并非每一张 RTX 2070 Super 都能被完整解锁。第三张卡存在缺陷区块，核心数最高只能达到 2944 个，而非完整的 3072 个。由于这些核心原本是 NVIDIA 在芯片分档过程中锁定的，被锁定部分是否稳定可靠尚不可知。解锁状态在每次断电后都会重置，因此每次冷启动都需要重新运行该工具。前述索泰显卡通过了 10 分钟 Furmark 烤机测试，但在 240 W 下热点温度达到 95°C，长期稳定性仍有待观察。尽管如此，一张发布七年多的显卡能够免费获得接近更高级别型号的核心规模，表现已属不俗。
+
+了解更多：
+
+https://github.com/physicsdolphin/nv-uefi-unlocker/discussions/358#discussioncomment-20943918
+
+
